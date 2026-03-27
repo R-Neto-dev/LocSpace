@@ -1,0 +1,125 @@
+:root {
+    --cor-primaria: #053b7b;
+    --cor-secundaria: #4ad9fb;
+    --cor-terciaria: #efffff;
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(180deg, var(--cor-primaria), var(--cor-secundaria));
+}
+
+/* Parte da mensagem vinda do flask */
+.flash_alerta {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: red;
+    color: white;
+    font-size: 18px;
+    padding: 12px 25px;
+    border-radius: 10px;
+    font-weight: bold;
+    z-index: 9999;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+
+
+/* Container de Login*/
+
+.login-container {
+    background: var(--cor-terciaria);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+
+    .login-form h1 {
+        color: gold;
+        margin-bottom: 5px;
+        padding: 15px;
+    }
+
+    .login-form h2 {
+        color: black;
+        margin-bottom: 25px;
+        font-size: 1.2em;
+    }
+
+    .input-group {
+        margin-bottom: 15px;
+        text-align: left;
+
+
+
+    }
+
+    .input-group label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+        color: black;
+    }
+
+    .input-group input {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        font-size: 1em;
+        transition: border-color 0.3s;
+    }
+
+    .input-group input:focus {
+        border-color: var(--cor-secundaria);
+        outline: none;
+    }
+
+    .login-button {
+        width: 100%;
+        padding: 12px;
+        background-color: var(--cor-primaria);
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 1.1em;
+        cursor: pointer;
+        margin-top: 10px;
+        transition: background-color 0.3s;
+    }
+
+    .login-button:hover {
+        background-color: var(--cor-secundaria);
+        color: black;
+    }
+
+    .esqueceu-senha {
+        margin-top: 15px;
+        font-size: 0.9em;
+
+    }
+
+    .esqueceu-senha a {
+        color: gold;
+        text-decoration: none;
+    }
+
+    .esqueceu-senha a:hover {
+        text-decoration: underline;
+    }
+}

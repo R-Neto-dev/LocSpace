@@ -1,0 +1,278 @@
+:root {
+    --cor-primaria: #053b7b;
+    --cor-secundaria: #4ad9fb;
+    --cor-terciaria: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #0b3c74;
+    color: #333;
+}
+
+/* header */
+
+header {
+    background: var(--cor-terciaria);
+    color: var(--cor-primaria);
+    padding: 15px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid gold;
+    height: 100px;
+
+    .logo img {
+        height: 100%;
+        width: auto;
+        max-width: 100px;
+        object-fit: contain;
+        margin-right: 100px;
+    }
+
+    nav {
+        flex-grow: 1;
+        text-align: center;
+        margin: 0;
+    }
+
+    nav a {
+        font-family: Poppins;
+        color: #000;
+        margin: 0 30px;
+        text-decoration: none;
+        font-size: 23px;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+
+    nav a:hover {
+        color: var(--cor-primaria);
+        text-decoration: none;
+    }
+
+    .header-usuario {
+        min-width: 200px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+    }
+
+    .ola {
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--cor-primaria);
+        white-space: nowrap;
+    }
+}
+
+/* card de reserva */
+
+.reserva-container {
+    max-width: 900px;
+    margin: 60px auto;
+    padding: 40px;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+
+    .reserva-imagem {
+        width: 100%;
+        height: 250px;
+        overflow: hidden;
+        border-radius: 12px;
+        margin-bottom: 30px;
+    }
+
+    .reserva-imagem img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+    }
+
+    .reserva-header {
+        text-align: center;
+        margin-bottom: 30px;
+
+        .reserva-header h1 {
+            color: #0b3c74;
+            margin-bottom: 15px;
+        }
+
+        .reserva-info {
+            background: #eef6ff;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 15px;
+
+            .reserva-info p {
+                margin: 6px 0;
+                font-weight: 500;
+            }
+        }
+    }
+}
+
+
+
+/* form */
+
+.form-reserva label {
+    display: block;
+    margin-top: 25px;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #0b3c74;
+}
+
+.form-reserva input {
+    width: 100%;
+    height: 48px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+.time-group {
+    display: flex;
+    gap: 20px;
+}
+
+.time-group div {
+    flex: 1;
+}
+
+.btn-reservar {
+    margin-top: 35px;
+    width: 100%;
+    height: 52px;
+    border-radius: 14px;
+    border: none;
+    background: #1cc9ff;
+    color: #003b5c;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-reservar:hover {
+    background: #12b6ea;
+}
+
+/* ===== ESTILO PARA EXIBIR FORMULÁRIO E AGENDA LADO A LADO ===== */
+
+.reserva-flex-group {
+    display: flex; /* Habilita o layout flexível */
+    gap: 40px; /* Espaço entre o formulário e a agenda */
+    align-items: flex-start; /* Alinha o topo dos dois elementos */
+    margin-top: 40px; /* Espaço após as informações do cabeçalho */
+}
+
+.form-reserva {
+    flex: 2; /* O formulário ocupa 2/3 do espaço */
+    max-width: 600px;
+}
+
+.mini-agenda {
+    flex: 1; /* A mini-agenda ocupa 1/3 do espaço */
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    background-color: #f7f7f7;
+}
+
+.mini-agenda h2 {
+    color: #0b3c74;
+    font-size: 1.5em;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+.lista-reservas-espaco {
+    list-style: none;
+    padding: 0;
+}
+
+.lista-reservas-espaco li {
+    background-color: #fff;
+    padding: 10px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    font-size: 0.95em;
+}
+
+.lista-reservas-espaco li strong {
+    color: #cc0000; /* Destaque a data (em vermelho) */
+}
+
+.lista-reservas-espaco li span {
+    font-weight: 600;
+}
+
+/* footer */
+
+footer {
+    background: var(--cor-primaria);
+    margin-top: 80px;
+    padding: 25px 20px;
+    color: #cbd5e1;
+    border-top: 3px solid gold;
+
+    .footer-container {
+        max-width: 1200px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 30px;
+
+        .footer-container h3 {
+            color: #38bdf8;
+            margin-bottom: 12px;
+        }
+
+
+
+    }
+
+    .footer-container a {
+        display: block;
+        color: #cbd5e1;
+        text-decoration: none;
+        margin-bottom: 6px;
+        font-size: 14px;
+    }
+
+    .footer-fundo {
+        text-align: center;
+        margin-top: 25px;
+        font-size: 15px;
+        color: var(--cor-terciaria);
+    }
+}
+
+.flash_alerta {
+    position: fixed;
+    top: 200px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgb(255, 0, 0);
+    color: white;
+    font-size: 18px;
+    padding: 12px 25px;
+    border-radius: 10px;
+    font-weight: bold;
+    z-index: 9999;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+}

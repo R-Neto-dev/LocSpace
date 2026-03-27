@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Reserva - Space Loc</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='reserva.css') }}" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  </head>
+
+  <body>
+
+    <header>
+
+      <div class="logo">
+        <img src="{{ url_for('static', filename='imagens/logo.jpg') }}" alt="logo" />
+      </div>
+      
+      <nav>
+
+        <a href="{{ url_for('inicio') }}">Início</a>
+        <a href="{{ url_for('inicio') }}#parte-cards">Espaços</a>
+        <a href="{{ url_for('agenda') }}">Agenda</a>
+
+      </nav>
+      
+      <div class="header-usuario">
+        {% if nome_usuario %} <!-- pega o nome da pessoa que entrar -->       
+        
+        <span class="ola">Olá, {{ nome_usuario }}!</span> <!-- coloca o olá e depois o nome -->
+        {% endif %}
+
+      </div>
+
+    </header>
+    
+    {% with messages=get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash_alerta_container">
+          {% for category, message in messages %}
+            <div class="flash_alerta flash_{{ category }}" role="alert">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    
+    <div class="reserva-container">
+      <div class="reserva-imagem">
+        <img src="{{ url_for('static', filename=espaco.imagem) }}" alt="Imagem do Espaço {{ espaco.nome }}" />
+      </div>
+
+      <div class="reserva-header">
+        <h1>Reserva do Espaço</h1>
+        <div class="reserva-info">
+          <p>Espaço: {{ espaco.nome }}</p>
+          <p>Capacidade: {{ espaco.capacidade }} pessoas</p>
+          <p>Valor: R$ {{ espaco.preco }} por hora</p>
+        </div>
+      </div>
+
+      <div class="reserva-flex-group">
+
+        <form method="POST" action="{{ url_for('reservar_espaco') }}" class="form-reserva">
+
+          <input type="hidden" name="id_espaco" value="{{ id_espaco_formatado }}" />
+
+          <label>Data da Reserva</label>
+          <input type="date" name="data" required min="{{ hoje_min }}" /> <div class="time-group">
+            <div>
+              <label>Hora de Início</label>
+              <input type="time" name="hora_inicio" required />
+            </div>
+
+            <div>
+              <label>Hora de Término</label>
+              <input type="time" name="hora_fim" required />
+            </div>
+          </div>
+
+          <button class="btn-reservar">Confirmar Reserva</button>
+
+        </form>
+
+        <div class="mini-agenda">
+
+          <h2>Agenda do Espaço</h2>
+
+          {% if reservas_do_espaco %}
+
+            <ul class="lista-reservas-espaco">
+
+              {% for r in reservas_do_espaco|sort(attribute='data') %}
+
+                <li>
+
+                  <strong>{{ r.data.split('-')|reverse|join('/') }}</strong>: Das <span>{{ r.hora_inicio }}</span> às <span>{{ r.hora_fim }}</span>
+
+                </li>
+
+              {% endfor %}
+
+            </ul>
+          {% else %}
+
+            <p>🎉 Este espaço está completamente livre! Pode reservar!</p>
+
+          {% endif %}
+
+        </div>
+      </div>
+    </div>
+
+    <footer>
+
+      <div class="footer-container">
+        <div>
+          <h3>Space Loc</h3>
+          <p>Sistema inteligente para locação de espaços corporativos, educacionais e eventos.</p>
+        </div>
+
+        <div>
+          <h3>Links Rápidos</h3>
+          <a href="#">Início</a>
+          <a href="#">Espaços</a>
+          <a href="#">Agenda</a>
+        </div>
+
+        <div>
+          <h3>Contato</h3>
+          <p>Email: contato@spaceloc.com</p>
+          <p>Telefone: (11) 99999-9999</p>
+        </div>
+
+        <div>
+          <h3>Institucional</h3>
+          <p>Projeto Jovem-Tech</p>
+          <p>2025</p>
+        </div>
+
+      </div>
+
+      <div class="footer-fundo">© 2025 Space Loc – Todos os direitos reservados</div>
+      
+    </footer>
+  </body>
+</html>

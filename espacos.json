@@ -1,0 +1,56 @@
+[
+    {
+        "nome": "Sala de Reunião",
+        "descricao_curta": "Sala de reunião moderna e silenciosa, ideal para encontros profissionais e decisões importantes.",
+        "descricao_longa": "Esta sala de reunião foi pensada para oferecer conforto, privacidade e foco. O ambiente é bem iluminado, organizado e adequado para reuniões de equipe, apresentações, entrevistas ou encontros com clientes. É um espaço que transmite profissionalismo e ajuda na concentração, sendo ideal para decisões estratégicas e trabalhos colaborativos.",
+        "capacidade": "6",
+        "preco": "9.99",
+        "telefone": "(79) 99999-9999",
+        "imagem": "imagens/sala-reuniao.jpeg"
+    },
+    {
+        "nome": "Recepção",
+        "descricao_curta": "Recepção organizada e acolhedora para atendimento, espera e orientação de visitantes.",
+        "descricao_longa": "A recepção é o primeiro contato com o espaço, oferecendo um ambiente agradável, bem estruturado e funcional. Ideal para receber visitantes, alunos ou clientes, o local conta com assentos confortáveis e circulação ampla, proporcionando uma experiência organizada e acolhedora desde a chegada.",
+        "capacidade": "4",
+        "preco": "5.99",
+        "telefone": "(79) 99999-9999",
+        "imagem": "imagens/recepcao-caju.jpg"
+    },
+    {
+        "nome": "Laboratório (Sala de aula com notebooks)",
+        "descricao_curta": "Laboratório equipado com computadores, ideal para aulas, treinamentos e atividades práticas.",
+        "descricao_longa": "Este laboratório funciona como uma sala de aula moderna, equipada com computadores individuais e estrutura adequada para aprendizado prático. É um ambiente perfeito para cursos, treinamentos, oficinas e atividades educacionais que exigem o uso de tecnologia, oferecendo conforto, organização e foco no aprendizado.",
+        "capacidade": "25",
+        "preco": "20.99",
+        "telefone": "(79) 99999-9999",
+        "imagem": "imagens/sala-caju-hub.jpg"
+    },
+    {
+        "nome": "Ambiente de Estudo",
+        "descricao_curta": "Espaço amplo e confortável para estudo individual ou em grupo.",
+        "descricao_longa": "Este é um ambiente grande e bem distribuído, com mesas e cadeiras organizadas para proporcionar conforto durante longos períodos de estudo. Ideal para leitura, trabalhos acadêmicos, estudos em grupo ou atividades silenciosas, o espaço favorece a concentração e o bom aproveitamento do tempo.",
+        "capacidade": "30",
+        "preco": "12.99",
+        "telefone": "(79) 99999-9999",
+        "imagem": "imagens/caju-hub.jpeg"
+    },
+    {
+        "nome": "Ambiente para coworking",
+        "descricao_curta": "Espaço criativo e acolhedor, com arte nas paredes e área para descanso ou convivência.",
+        "descricao_longa": "Este ambiente se destaca pelo visual moderno e artístico, com ilustrações coloridas nas paredes que tornam o espaço mais leve e inspirador. É ideal para momentos de descanso, socialização ou espera, oferecendo bancos confortáveis e uma atmosfera agradável que estimula a criatividade e o bem-estar.",
+        "capacidade": "8",
+        "preco": "7.99",
+        "telefone": "(79) 99999-9999",
+        "imagem": "imagens/porta-corredor-caju.jpg"
+    },
+    {
+        "nome": "Salas de laborátorios",
+        "descricao_curta": "Corredor moderno com salas envidraçadas, facilitando a circulação e a organização dos ambientes.",
+        "descricao_longa": "O corredor conecta diferentes salas de forma organizada e acessível, contando com divisórias de vidro que proporcionam um visual moderno e maior sensação de amplitude. Ele facilita a circulação de pessoas e permite a visualização dos ambientes internos, sendo ideal para instituições de ensino, centros de estudo ou espaços corporativos.",
+        "capacidade": "50",
+        "preco": "45.50",
+        "telefone": "(79) 99999-9999",
+        "imagem": "imagens/laboratorios-caju.webp"
+    }
+]

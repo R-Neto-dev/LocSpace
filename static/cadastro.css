@@ -1,0 +1,32 @@
+@import url(login.css);
+
+
+.flash_alerta {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgb(0, 255, 64);
+    color: white;
+    font-size: 18px;
+    padding: 12px 25px;
+    border-radius: 10px;
+    font-weight: bold;
+    z-index: 9999;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.fazer-login {
+    margin-top: 15px;
+    font-size: 0.9em;
+
+}
+
+.fazer-login a {
+    color: gold;
+    text-decoration: none;
+}
+
+.fazer-login a:hover {
+    text-decoration: underline;
+}

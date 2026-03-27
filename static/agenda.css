@@ -1,0 +1,160 @@
+:root {
+    --cor-primaria: #053b7b;
+    --cor-secundaria: #4ad9fb;
+    --cor-terciaria: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #0b3c74;
+    color: #333;
+}
+
+header {
+    background: var(--cor-terciaria);
+    color: var(--cor-primaria);
+    padding: 15px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid gold;
+    height: 100px;
+
+    .logo img {
+        height: 100%;
+        width: auto;
+        max-width: 100px;
+        object-fit: contain;
+        margin-right: 100px;
+    }
+
+    nav {
+        flex-grow: 1;
+        text-align: center;
+        margin: 0;
+    }
+
+    nav a {
+        font-family: Poppins;
+        color: #000;
+        margin: 0 30px;
+        text-decoration: none;
+        font-size: 23px;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+
+    nav a:hover {
+        color: var(--cor-primaria);
+        text-decoration: none;
+    }
+
+    .header-usuario {
+        min-width: 200px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+    }
+
+    .ola {
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--cor-primaria);
+        white-space: nowrap;
+    }
+}
+
+.agenda-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    min-height: 60vh;
+
+    .agenda-container h1 {
+        color: #00aaff;
+        text-align: center;
+        margin-bottom: 30px;
+        border-bottom: 2px solid #eee;
+        padding-bottom: 10px;
+        font-size: 32px;
+    }
+
+    .reserva-item {
+        border: 1px solid #ddd;
+        padding: 15px;
+        margin-bottom: 15px;
+        border-radius: 6px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: #fcfcfc;
+    }
+
+    .reserva-detalhes strong {
+        display: block;
+        font-size: 1.2em;
+        color: #333;
+    }
+
+    .reserva-detalhes span {
+        font-size: 0.9em;
+        color: #666;
+    }
+
+    .reserva-tempo {
+        font-weight: 700;
+        color: #0088cc;
+        text-align: right;
+        font-size: 1.1em;
+    }
+}
+
+/* footer */
+
+footer {
+    background: var(--cor-primaria);
+    margin-top: 80px;
+    padding: 25px 20px;
+    color: #cbd5e1;
+    border-top: 3px solid gold;
+
+    .footer-container {
+        max-width: 1200px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 30px;
+
+        .footer-container h3 {
+            color: #38bdf8;
+            margin-bottom: 12px;
+        }
+
+
+
+    }
+
+    .footer-container a {
+        display: block;
+        color: #cbd5e1;
+        text-decoration: none;
+        margin-bottom: 6px;
+        font-size: 14px;
+    }
+
+    .footer-fundo {
+        text-align: center;
+        margin-top: 25px;
+        font-size: 15px;
+        color: var(--cor-terciaria);
+    }
+}

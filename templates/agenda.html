@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agenda de Reservas - LocaHub</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='agenda.css') }}" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  </head>
+
+  <body>
+
+    {% with messages=get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul class="flashes">
+          {% for category, message in messages %}
+            <li class="{{ category }}">{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <header>
+      
+      <div class="logo">
+        <img src="{{ url_for('static', filename='imagens/logo.jpg') }}" alt="logo" />
+      </div>
+
+      <nav>
+        <a href="{{ url_for('inicio') }}">Início</a>
+        <a href="{{ url_for('inicio') }}#parte-cards">Espaços</a>
+        <a href="{{ url_for('agenda') }}">Agenda</a>
+      </nav>
+
+      <div class="header-usuario">
+        
+        {% if nome_usuario %} <!-- pega o nome da pessoa que entrar -->
+
+          <span class="ola">Olá, {{ nome_usuario }}!</span> <!-- coloca o olá e depois o nome -->
+
+        {% endif %}
+
+      </div>
+
+    </header>
+
+
+    <main style="min-height: 80vh;">
+
+      <div class="agenda-container">
+
+        <h1>📅 Agenda de Espaços Reservados</h1>
+
+        {% if reservas|length == 0 %}
+
+          <p style="text-align: center; margin-top: 30px; color: #777; font-size: 1.1em;">Ainda não há nenhuma reserva agendada.</p>
+        {% else %}
+          <ul class="lista-reservas" style="list-style: none; padding: 0;">
+
+            {% for reserva in reservas %}
+
+              <li class="reserva-item">
+
+                <div class="reserva-detalhes">
+
+                  <strong>{{ reserva.nome_espaco|replace('-', ' ')|title }}</strong> <!-- vai mostrar o nome do espaço-->
+                  <span>Reservado por: {{ reserva.usuario }}</span> <!-- mostra o nome da pessoa que fez a reserva -->
+
+                </div>
+
+                <div class="reserva-tempo">
+
+                  Data: {{ reserva.data.split('-')|reverse|join('/') }} -- <!-- data e hr para mostrar la na agenda-->
+                  <small>Das {{ reserva.hora_inicio }}  às  {{ reserva.hora_fim }} </small>
+
+                </div>
+
+              </li>
+
+            {% endfor %}
+
+          </ul>
+
+        {% endif %}
+
+      </div>
+
+    </main>
+
+
+    <footer>
+
+      <div class="footer-container">
+        <div>
+          <h3>Space Loc</h3>
+          <p>Sistema inteligente para locação de espaços corporativos, educacionais e eventos.</p>
+        </div>
+
+        <div>
+          <h3>Links Rápidos</h3>
+          <a href="#">Início</a>
+          <a href="#">Espaços</a>
+          <a href="#">Agenda</a>
+        </div>
+
+        <div>
+          <h3>Contato</h3>
+          <p>Email: contato@spaceloc.com</p>
+          <p>Telefone: (11) 99999-9999</p>
+        </div>
+
+        <div>
+          <h3>Institucional</h3>
+          <p>Projeto Jovem-Tech</p>
+          <p>2025</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">© 2025 Space Loc – Todos os direitos reservados</div>
+
+    </footer>
+
+  </body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="static/login.css">
+    <title>Loc Space - Login</title>
+</head>
+
+<body>
+
+    {% set menssagem = get_flashed_messages() %} <!-- para o html pegar a msg do flask-->
+    {% if menssagem %} <!-- verificar se tem mensagem-->
+    <div class="flash_alerta">
+        {{menssagem[0]}} <!-- vai mostrar a primeira msg da lista -->
+    </div>
+    {% endif %}
+
+
+    <div class="login-container">
+
+        <form method="POST" action="/login" class="login-form">
+
+            <h1>Space Loc</h1>
+            <h2>Login</h2>
+
+            <div class="input-group">
+                <label for="usuario">Usuário</label>
+                <input type="text" id="usuario" name="nome" placeholder="Digite seu login" required>
+            </div>
+
+            <div class="input-group">
+                <label for="senha">Senha</label>
+                <input type="password" id="senha" name="senha" placeholder="Digite sua senha" required minlength="3">
+            </div>
+
+            <button type="submit" class="login-button">Entrar</button>
+
+            <p class="esqueceu-senha">
+                <a href="{{ url_for('tela_cadastro') }}">Fazer cadastro</a>
+            </p>
+
+        </form>
+
+    </div>
+
+    <script>
+
+        setTimeout(() => {
+            const alerta = document.querySelector('.flash_alerta');
+            if (alerta) {
+                alerta.style.opacity = '0';
+                alerta.style.transition = 'opacity 0.8s ease';
+
+                setTimeout(() => alerta.remove(), 800);
+            }
+        }, 3000); // equivale a 3 segundos
+        
+    </script>
+
+</body>
+
+</html>

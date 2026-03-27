@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LocaHub - Locação de Espaços</title>
+    <script src="static/script/inicio.js" defer></script>
+    <link rel="stylesheet" href="static/style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  </head>
+
+  <body>
+  
+    {% with messages=get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul class="flashes">
+          {% for category, message in messages %}
+            <li class="{{ category }}">{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <header>
+
+      <div class="logo">
+        <img src="static/imagens/logo.jpg" alt="logo" />
+      </div>
+
+      <nav>
+        <a href="{{ url_for('inicio') }}">Início</a>
+        <a href="{{ url_for('inicio') }}#parte-cards">Espaços</a>
+        <a href="{{ url_for('agenda') }}">Agenda</a>
+      </nav>
+
+      <div class="header-usuario">
+        {% if nome_usuario %}
+          <!-- pega o nome da pessoa que entrar -->
+          <span class="ola">Olá, {{ nome_usuario }}!</span> <!-- coloca o olá e depois o nome -->
+        {% endif %}
+      </div>
+
+    </header>
+
+
+    <!-- banner -->
+
+    <section class="banner">
+
+      <div class="banner-texto">
+        <h1>Gerenciamento de Espaços para Eventos</h1>
+        <p>Salas de reuniões, auditórios, coworking e laboratórios disponíveis para locação.</p>
+        <a href="#parte-cards"><button>Ver Espaços</button></a>
+      </div>
+
+      <div class="banner-imagem"></div>
+      
+    </section>
+
+
+    <!-- os (clientes) -->
+
+    <section class="clientes">
+
+      <h2>Nossos Clientes</h2>
+
+      <div class="retangulos">
+        <div class="retangulo-conteudo">
+          <a href="https://www.bndes.gov.br/wps/portal/site/home" target="_blank"><span></span></a>
+        </div>
+
+        <div class="retangulo-conteudo">
+          <a href="https://www.aracaju.se.gov.br/" target="_blank"><span></span></a>
+        </div>
+
+        <div class="retangulo-conteudo">
+          <a href="https://www.gov.br/mcti/pt-br" target="_blank"><span></span></a>
+        </div>
+
+        <div class="retangulo-conteudo">
+          <a href="https://transparencia.aracaju.se.gov.br/prefeitura/estrutura-administrativa/contato-semde/" target="_blank"><span></span></a>
+        </div>
+
+        <div class="retangulo-conteudo">
+          <a href="https://www.sergipegas.com.br/" target="_blank"><span></span></a>
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- cards dos espaços -->
+
+    <section class="cards" id="parte-cards">
+
+      <div class="barra-cards">
+        <div class="barra-esquerda">
+          <span>
+            <strong>{{ disponiveis }}</strong> <br />
+            espaços disponíveis
+          </span>
+        </div>
+
+        <div class="cad-est">
+          <button id="abrirModal">Anuciar Estabelecimento</button>
+        </div>
+      </div>
+
+      <h2>ESPAÇOS DISPONÍVEIS</h2>
+
+      <div class="container-cards">
+
+        {% for espaco in espacos %}
+          <div class="card" style="position: relative;">
+            <img src="{{ url_for('static', filename=espaco.imagem) }}" alt="{{ espaco.nome }}" onerror="this.onerror=null; this.src='{{ url_for('static', filename='imagens/padrao.jpg') }}';" />
+
+            <div style="position: absolute; top: 10px; right: 10px; padding: 5px 10px; border-radius: 4px; font-weight: bold; font-size: 12px; color: white; z-index: 10; background-color: {% if espaco.reservado_hoje %}
+                #ff4d4d
+              {% else %}
+                #00aaff
+              {% endif %};">
+              {% if espaco.reservado_hoje %}
+                ALUGADO HOJE
+              {% else %}
+                DISPONÍVEL
+              {% endif %}
+            </div>
+
+            <h3>{{ espaco.nome }}</h3>
+            <p>{{ espaco.descricao_curta }}</p>
+
+            <div style="padding: 0 24px; margin: 16px 0 20px;">
+
+              <span style="display:block; font-size:14px; color:#555;">Capacidade: {{ espaco.capacidade }} pessoas</span>
+
+              <span style="display:block; font-size:16px; font-weight:600; color:#00bfff;">R$ {{ espaco.preco }} / hora</span>
+
+              <span style="display:block; font-size:14px; color:#555; margin-top:4px;">Telefone: {{ espaco.telefone }}</span>
+
+            </div>
+
+            <div class="botoes" style="display: flex; gap: 10px; padding: 0 24px 24px 24px;">
+              <a href="{{ url_for('reservar_detalhe', id_espaco=espaco.nome|lower|replace(' ', '-')) }}" class="btn-primario" style="flex-grow: 1; text-align: center; padding: 10px 15px; text-decoration: none;">Reservar</a>
+
+              <button class="btn-ver-detalhes btn-secundario" 
+                data-nome="{{ espaco.nome }}" 
+                data-descricao="{{ espaco.descricao_longa }}" 
+                data-capacidade="{{ espaco.capacidade }}" 
+                data-preco="{{ espaco.preco }}" 
+                data-imagem="{{ url_for('static', filename=espaco.imagem) }}" 
+                data-telefone="{{ espaco.telefone }}" style="flex-grow: 1;"> Ver detalhes 
+              </button>
+
+            </div>
+          </div>
+
+        {% endfor %}
+
+        {% if espacos|length == 0 %}
+          <p style="text-align:center; color:#666; width:100%; margin-top:40px;">Nenhum espaço cadastrado ainda.</p>
+        {% endif %}
+      </div>
+
+    </section>
+
+
+    <!-- carrossel -->
+
+   
+
+    <!-- RODAPÉ -->
+
+    <footer>
+
+      <div class="footer-container">
+        <div>
+          <h3>Space Loc</h3>
+          <p>Sistema inteligente para locação de espaços corporativos, educacionais e eventos.</p>
+        </div>
+
+        <div>
+          <h3>Links Rápidos</h3>
+          <a href="#">Início</a>
+          <a href="#">Espaços</a>
+          <a href="#">Agenda</a>
+        </div>
+
+        <div>
+          <h3>Contato</h3>
+          <p>Email: contato@spaceloc.com</p>
+          <p>Telefone: (11) 99999-9999</p>
+        </div>
+
+        <div>
+          <h3>Institucional</h3>
+          <p>Projeto Jovem-Tech</p>
+          <p>2025</p>
+        </div>
+      </div>
+
+      <div class="footer-fundo">© 2025 Space Loc – Todos os direitos reservados</div>
+
+    </footer>
+
+
+    <!-- Parte do cadastro do espaço -->
+
+    <div id="modal" class="modal">
+      <div class="modal-conteudo">
+        <span id="fecharModal" class="fechar">
+          <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-x-circle" viewBox="0 0 16 16">
+            <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
+            <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708" />
+          </svg>
+        </span>
+
+        <form action="{{ url_for('cadastro_novo_espaco') }}" method="POST" enctype="multipart/form-data">
+
+          <h2>Cadastrar Estabelecimento</h2>
+
+          <input type="text" name="nome" placeholder="Nome do Estabelecimento" required />
+
+          <textarea name="descricao_curta" placeholder="Descrição curta (para o card)" required></textarea>
+
+          <textarea name="descricao_longa" placeholder="Descrição completa e detalhada (para o modal)" style="height:120px;" required></textarea>
+
+          <input type="number" name="capacidade" placeholder="Capacidade (pessoas)" required />
+
+          <input type="number" step="0.01" name="preco" placeholder="Preço por hora" required />
+
+          <input type="tel" name="telefone" placeholder="Contato (telefone)" required />
+
+          <label style="display:block; margin:10px 0 5px; font-weight:bold;">Foto do espaço:</label>
+          <input type="file" name="imagem" accept="image/*" required />
+
+          <button type="submit" class="btn-enviar">Cadastrar</button>
+
+        </form>
+      </div>
+    </div>
+
+
+    <!-- parte do detalhe do espaço -->
+     
+    <div id="modal-detalhe" class="modal">
+      <div class="modal-conteudo" style="max-height: 90vh; overflow-y: auto; scrollbar-width: none; -ms-overflow-style: none; border-radius: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.3); padding: 20px;">
+        <style>
+          .modal-conteudo::-webkit-scrollbar {
+            display: none;
+          }
+        </style>
+
+        <span id="fecharDetalhes" class="fechar">
+          <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-x-circle" viewBox="0 0 16 16">
+            <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
+            <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708" />
+          </svg>
+        </span>
+
+        <div class="detalhes-conteudo" style="padding: 20px;">
+          <img id="detalhe-imagem" src="" alt="" style="width:100%; height:320px; object-fit:cover; border-radius:20px; margin-bottom:24px;" />
+
+          <h2 id="detalhe-nome" style="margin:0 0 20px 0; font-size:30px; color:#222; font-weight:700; text-align:center;"></h2>
+
+          <p id="detalhe-descricao" style="font-size:17px; line-height:1.8; color:#444; text-align:justify; margin-bottom:32px; padding:0 20px;"></p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
